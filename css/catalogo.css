@@ -119,6 +119,7 @@
    justify-content: center;
    position:relative;
    background: #faf6f9;
+  
 }
 
 .filtro-catalogo{
@@ -189,6 +190,13 @@
     align-items: center;
 }
 
+
+.footer-section{
+    margin-top: 150px;
+    background:#ffffff;
+    padding:50px 8%;
+
+}
 
 /*-----------------
     ANIMAÇÕES
