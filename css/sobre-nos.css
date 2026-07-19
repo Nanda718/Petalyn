@@ -1,0 +1,351 @@
+.hero-sn{
+    position: relative;
+    min-height: 85vh;
+    display:flex;
+    justify-content: left;
+    align-items: center;
+    overflow:hidden;
+
+}
+
+.hero-image-sn{
+    position:absolute;
+    inset:0;
+    z-index:-1;
+}
+
+.hero-image-sn img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    opacity:.8;
+}
+
+.hero-wave-sn{
+    position:absolute;
+    bottom: -100px;
+    width:100%;
+    height:500px;
+    display:block;
+    z-index: 1;
+}
+
+.hero-wave-sn svg{
+    display:block;
+    width:100%;
+    height:100%;
+}
+
+.hero-text-sn{
+    display: flex;
+    flex-direction: column;
+    max-width: 50%;
+    height: 70vh;
+    font-size: 30px;
+    letter-spacing: 3px;
+    text-align: left;
+    padding: 70px;
+    margin-left: 50px;
+}
+
+.hero-text-sn h1{
+    font-family: 'Google Sans Flex';
+    color: #ffff;
+    filter: drop-shadow(4px 4px 8px rgba(0, 0, 0, 0.5));
+    
+}
+
+.hero-text-sn span{
+    font-family: 'Tangerine';
+    font-size: 100px;
+    color: rgb(92, 73, 73);
+}
+
+
+
+
+
+
+.historia-sn{
+    height: 120vh;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    background-color: #fff;
+}
+
+.historia-img-sn img{
+    border-radius: 300px;
+    width: 60vh;
+    left: 100px;
+    filter: drop-shadow(4px 4px 8px rgba(0, 0, 0, 0.5));
+}
+.historia-texts-sn{
+    display:flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow:hidden;
+    width: 40%;
+    font-size: 20px;
+}
+.historia-texts-sn h1{
+    font-size: 60px;
+    margin-bottom: 20px;
+    font-family: 'Lobster two';
+    color: rgb(239, 77, 131);
+}
+.historia-texts-sn p{
+    font-size: 20px;
+    font-family: 'Playwrite GB S';
+    color: rgb(69, 67, 67);
+}
+
+.historia-wave{
+    position: absolute;
+}
+
+
+
+#valores-numeros{
+  width: 100%;
+  height: 100vh; 
+
+  background-color: #ffffff;
+  background-image: 
+    linear-gradient(90deg, rgba(255, 182, 193, 0.6) 50%, transparent 50%),
+    linear-gradient(rgba(255, 182, 193, 0.6) 50%, transparent 50%);
+  background-size: 70px 70px;
+
+    display: flex;
+    justify-content: space-around;
+    padding: 70px;
+}
+
+
+
+
+/* ==========================================
+                TABLETS
+========================================== */
+
+@media (max-width:1024px){
+
+    .hero-text-sn{
+        max-width:60%;
+        margin-left:20px;
+        padding:40px;
+    }
+
+    .hero-text-sn h1{
+        font-size:55px;
+    }
+
+    .hero-text-sn span{
+        font-size:80px;
+    }
+
+    .hero-wave-sn{
+        height:350px;
+        bottom:-70px;
+    }
+
+    .historia-sn{
+        padding:70px 40px;
+        gap:40px;
+    }
+
+    .historia-img-sn img{
+        width:45vh;
+    }
+
+    .historia-texts-sn{
+        width:50%;
+    }
+
+    .historia-texts-sn h1{
+        font-size:48px;
+    }
+
+    .historia-texts-sn p{
+        font-size:17px;
+    }
+
+    #valores-numeros{
+        padding:50px 30px;
+    }
+
+}
+
+
+
+/* ==========================================
+                CELULARES
+========================================== */
+
+@media (max-width:768px){
+
+    /* HERO */
+
+    .hero-sn{
+        justify-content:center;
+        text-align:center;
+        min-height:70vh;
+    }
+
+    .hero-sn img{
+        filter: blur(3px);
+        opacity: .5;
+    }
+
+    .hero-text-sn{
+
+        max-width:100%;
+        margin:0;
+        padding:30px;
+        height:auto;
+        align-items:center;
+        text-align:center;
+
+    }
+
+    .hero-text-sn h1{
+        font-size:42px;
+        line-height:1.2;
+    }
+
+    .hero-text-sn span{
+        font-size:60px;
+    }
+
+    .hero-wave-sn{
+        height:180px;
+        bottom:-35px;
+    }
+
+    /* HISTÓRIA */
+
+    .historia-sn{
+
+        flex-direction:column;
+        justify-content:center;
+        align-items:center;
+
+        height:auto;
+
+        padding:80px 25px;
+
+        gap:50px;
+
+    }
+
+    .historia-img-sn img{
+
+        width:90%;
+        max-width:350px;
+
+        border-radius:40px;
+
+    }
+
+    .historia-texts-sn{
+
+        width:100%;
+
+        text-align:center;
+
+    }
+
+    .historia-texts-sn h1{
+
+        font-size:40px;
+
+    }
+
+    .historia-texts-sn p{
+
+        font-size:16px;
+
+        line-height:1.8;
+
+    }
+
+    /* NÚMEROS */
+
+    #valores-numeros{
+
+        flex-direction:column;
+
+        align-items:center;
+
+        justify-content:center;
+
+        gap:50px;
+
+        height:auto;
+
+        padding:80px 20px;
+
+        background-size:50px 50px;
+
+    }
+
+}
+
+
+/* ==========================================
+            CELULARES PEQUENOS
+========================================== */
+
+@media (max-width:480px){
+
+    .hero-text-sn{
+
+        padding:20px;
+
+    }
+
+    .hero-text-sn h1{
+
+        font-size:34px;
+
+    }
+
+    .hero-text-sn span{
+
+        font-size:48px;
+
+    }
+
+    .hero-wave-sn{
+
+        height:130px;
+
+    }
+
+    .historia-img-sn img{
+
+        max-width:280px;
+
+    }
+
+    .historia-texts-sn h1{
+
+        font-size:34px;
+
+    }
+
+    .historia-texts-sn p{
+
+        font-size:15px;
+
+    }
+
+    #valores-numeros{
+
+        background-size:40px 40px;
+
+    }
+
+}

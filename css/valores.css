@@ -1,0 +1,264 @@
+#valores{
+    border-radius: 50px;
+    padding:50px 8%;
+    background:#fff;
+    height: 80vh;
+    filter: drop-shadow(5px 5px 8px rgba(0, 0, 0, 0.8));
+
+}
+
+.section-title{
+
+    text-align:center;
+    margin-bottom:50px;
+
+}
+
+.section-title h2{
+
+    font-family:'Lobster Two';
+    font-size:70px;
+    color:#d96d96;
+
+}
+
+.valuesSwiper{
+    width:300px;
+    height:370px;
+
+}
+
+.value-card{
+    width:100%;
+    height:100%;
+    border-radius:30px;
+    background: rgb(255, 255, 255);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:40px;
+    box-shadow:0 20px 40px rgba(0,0,0,.12);
+    border:3px dashed #ad2751;
+}
+
+.value-card i{
+
+    font-size:50px;
+    color:#ff78ac;
+    margin-bottom:25px;
+
+}
+
+.value-card h3{
+
+    font-family:'Lobster Two';
+    font-size:40px;
+    color:#555;
+    margin-bottom:20px;
+
+}
+
+.value-card p{
+
+    font-family:'Poppins';
+    line-height:1.4;
+    color:#777;
+        margin-bottom: 30px;
+
+}
+
+.valuesSwiper .swiper-slide{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+}
+
+
+
+
+/* ==========================================
+                TABLETS
+========================================== */
+
+@media (max-width:1024px){
+
+    #valores{
+
+        padding:70px 5%;
+        height:auto;
+
+    }
+
+    .section-title h2{
+
+        font-size:58px;
+
+    }
+
+    .valuesSwiper{
+
+        width:200px;
+        height:320px;
+
+    }
+
+    .value-card{
+
+        padding:35px;
+
+    }
+
+    .value-card i{
+
+        font-size:44px;
+
+    }
+
+    .value-card h3{
+
+        font-size:34px;
+
+    }
+
+    .value-card p{
+
+        font-size:16px;
+
+    }
+
+}
+
+
+
+/* ==========================================
+                CELULARES
+========================================== */
+
+@media (max-width:768px){
+
+    #valores{
+
+        height:auto;
+
+        padding:70px 20px;
+
+        border-radius:30px;
+        width: 100%;
+
+    }
+
+    .section-title{
+
+        margin-bottom:35px;
+
+    }
+
+    .section-title h2{
+
+        font-size:42px;
+
+    }
+
+    .valuesSwiper{
+
+        width:70%;
+        max-width:200px;
+        height:250px;
+
+    }
+
+    .value-card{
+
+        padding:30px;
+
+        border-width:2px;
+
+    }
+
+    .value-card i{
+
+        font-size:42px;
+
+        margin-bottom:18px;
+
+    }
+
+    .value-card h3{
+
+        font-size:30px;
+
+        margin-bottom:15px;
+
+    }
+
+    .value-card p{
+
+        font-size:15px;
+
+        line-height:1.6;
+
+        margin-bottom:20px;
+
+    }
+
+}
+
+
+
+
+/* ==========================================
+            CELULARES PEQUENOS
+========================================== */
+
+@media (max-width:480px){
+
+    #valores{
+
+        padding:60px 15px;
+
+        border-radius:20px;
+
+    }
+
+    .section-title h2{
+
+        font-size:34px;
+
+    }
+
+    .valuesSwiper{
+
+        max-width:280px;
+
+        height:330px;
+
+    }
+
+    .value-card{
+
+        padding:22px;
+
+    }
+
+    .value-card i{
+
+        font-size:36px;
+
+    }
+
+    .value-card h3{
+
+        font-size:26px;
+
+    }
+
+    .value-card p{
+
+        font-size:14px;
+
+    }
+
+}
