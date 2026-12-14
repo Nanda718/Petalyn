@@ -17,23 +17,6 @@ O objetivo é permitir que clientes explorem catálogos de flores e encontrem o 
 - AOS (Animate On Scroll)
 - Font Awesome
 
-## 🚧 Status do projeto
-
-**Em desenvolvimento**
-
-Funcionalidades e páginas ainda estão sendo adicionadas e aprimoradas.
-
-### Planejado
-
-- [x] Página inicial
-- [x] Hero do catálogo
-- [ ] Catálogo completo de produtos
-- [ ] Sistema de categorias
-- [ ] Página de detalhes dos buquês
-- [ ] Área de contato
-- [ ] Melhorias de responsividade
-- [ ] Integração com WhatsApp
-
 ## 🎨 Objetivos do design
 
 - Visual delicado e elegante
