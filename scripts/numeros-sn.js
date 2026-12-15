@@ -1,41 +1,32 @@
 const counters = document.querySelectorAll(".counter");
 
-counters.forEach(counter => {
+if (counters.length > 0) {
+    counters.forEach(counter => {
+        const target = +counter.dataset.target;
+        const plus = counter.dataset.plus === "true";
 
-    const target = +counter.dataset.target;
-    const plus = counter.dataset.plus === "true";
+        function startCounter() {
+            let current = 0;
 
-    function startCounter() {
+            const updateCounter = () => {
+                const increment = target / 150;
 
-        let current = 0;
+                if (current < target) {
+                    current += increment;
+                    counter.textContent = Math.ceil(current);
+                    requestAnimationFrame(updateCounter);
+                } else {
+                    counter.textContent = plus ? target + "+" : target;
+                }
+            };
 
-        const updateCounter = () => {
+            updateCounter();
+        }
 
-            const increment = target / 150;
-
-            if (current < target) {
-
-                current += increment;
-
-                counter.textContent = Math.ceil(current);
-
-                requestAnimationFrame(updateCounter);
-
-            } else {
-
-                counter.textContent = plus ? target + "+" : target;
-
-            }
-        };
-
-        updateCounter();
-    }
-   
-    startCounter();
-
-   
-    setInterval(() => {
         startCounter();
-    }, 5000);
 
-});
+        setInterval(() => {
+            startCounter();
+        }, 5000);
+    });
+}

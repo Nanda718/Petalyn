@@ -1,62 +1,49 @@
 const wrapper = document.getElementById("swiper-wrapper");
 
-fetch("data/slider-home.json")
-    .then(response => response.json())
-    .then(produtos => {
-
-        produtos
-            .filter(produto => produto.slider)
-            .forEach(produto => {
+if (wrapper) {
+    fetch("http://localhost:8080/api/produtos?destaque=true")
+        .then(response => response.json())
+        .then(produtos => {
+            produtos.forEach(produto => {
+                const imagem = produto.urlImagem || produto.imagem || "";
+                const colecao = produto.categoriaNome || produto.categoriaCodigo || produto.colecao || "";
+                const preco = Number(produto.preco ?? 0);
 
                 wrapper.innerHTML += `
                     <div class="swiper-slide">
-
                         <div class="slide-content">
-
                             <div class="flower-side">
-
                                 <div class="slide-circle"></div>
-
                                 <img
-                                    src="${produto.imagem}"
+                                    src="${imagem}"
                                     alt="${produto.nome}"
                                     class="slide-image">
-
                             </div>
-
                             <div class="flower-card">
-
                                 <span class="flower-tag">
-                                    ${produto.colecao}
+                                    ${colecao}
                                 </span>
-
                                 <h2>${produto.nome}</h2>
-
-                                <p>${produto.descricao}</p>
-
+                                <p>${produto.descricao || ""}</p>
                                 <div class="flower-price">
-                                    R$ ${produto.preco.toFixed(2).replace(".", ",")}
+                                    R$ ${preco.toFixed(2).replace(".", ",")}
                                 </div>
-
                             </div>
-
                         </div>
-
                     </div>
                 `;
-
             });
 
-        new Swiper(".mySwiper", {
-
-            loop: true,
-            speed: 1200,
-
-            navigation: {
-                nextEl: ".swiper-button-next",
-                prevEl: ".swiper-button-prev"
+            if (document.querySelector(".mySwiper")) {
+                new Swiper(".mySwiper", {
+                    loop: true,
+                    speed: 1200,
+                    navigation: {
+                        nextEl: ".swiper-button-next",
+                        prevEl: ".swiper-button-prev"
+                    }
+                });
             }
-
-        });
-
-    });
+        })
+        .catch(erro => console.error("Erro ao carregar slider da home:", erro));
+}
