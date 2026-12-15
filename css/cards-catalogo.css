@@ -299,6 +299,103 @@
     transform: scale(.8);
 }
 
+
+
+/*-------------------------
+       ESPECIAIS
+-------------------------*/
+
+.catalogoSwiperEspeciais{
+    width: 100%;
+    padding: 20px 60px 60px;
+    box-sizing: border-box;
+}
+
+.catalogoSwiperEspeciais .swiper-wrapper{
+    align-items: stretch;
+}
+
+.catalogoSwiperEspeciais .swiper-slide{
+    display: flex;
+    justify-content: center;
+    height: auto;
+}
+
+#cards-catalogo-especiais{
+    min-height: 450px;
+    padding: 20px 0;
+}
+
+.especiais-prev,
+.especiais-next{
+    border-radius: 50%;
+    transform: scale(.7);
+    transition: .3s ease;
+    width: 40px;
+    height: 40px;
+}
+.especiais-prev::after,
+.especiais-next::after{
+    font-size: 30px !important;
+    font-weight: bold;
+    color: #f05d96;
+}
+
+.especiais-prev:hover,
+.especiais-next:hover{
+    transform: scale(.8);
+}
+
+
+
+
+/*-------------------------
+       SIMPLES
+-------------------------*/
+
+.catalogoSwiperSimples{
+    width: 100%;
+    padding: 20px 60px 60px;
+    box-sizing: border-box;
+}
+
+.catalogoSwiperSimples .swiper-wrapper{
+    align-items: stretch;
+}
+
+.catalogoSwiperSimples .swiper-slide{
+    display: flex;
+    justify-content: center;
+    height: auto;
+}
+
+#cards-catalogo-simples{
+    min-height: 450px;
+    padding: 20px 0;
+}
+
+.simples-prev,
+.simples-next{
+    border-radius: 50%;
+    transform: scale(.7);
+    transition: .3s ease;
+    width: 40px;
+    height: 40px;
+}
+.simples-prev::after,
+.simples-next::after{
+    font-size: 30px !important;
+    font-weight: bold;
+    color: #f05d96;
+}
+
+.simples-prev:hover,
+.simples-next:hover{
+    transform: scale(.8);
+}
+
+
+
 /*-------------------------------
         RESPONSIVIDADE
 --------------------------------*/
