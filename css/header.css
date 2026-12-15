@@ -2,273 +2,171 @@ header {
     width: 100%;
     position: sticky;
     top: 0;
-    background-color: var(--color-primary-1);
+    background-color: #ffffff;
     z-index: 999;
-
 }
 
-.mobile-logo{
+.mobile-logo {
     display: none;
 }
 
 #navbar {
     width: 100%;
     height: 70px;
-
     display: flex;
     justify-content: center;
     align-items: center;
-
     background-color: white;
-
     box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
     backdrop-filter: blur(10px);
-   
+    position: relative;
 }
 
-ul {
+.nav-list {
     display: flex;
     align-items: center;
-
     list-style: none;
     gap: 130px;
-
     padding: 0;
     margin: 0;
 }
 
-.nav_item{
+.nav_item {
     font-size: 20px;
     font-family: "Lobster Two", sans-serif;
     letter-spacing: 2px;
-
 }
 
-
-
-.nav_item a{
+.nav_item a {
     position: relative;
     display: inline-block;
-
     text-decoration: none;
     color: rgb(255, 160, 198);
-
     transition: 0.3s;
 }
 
-
-
-.nav_item a:hover{
+.nav_item a:hover {
     transform: scale(1.08);
 }
 
-
-
-.nav_item a::after{
+.nav_item a::after {
     content: "";
-
     position: absolute;
     left: 0;
     bottom: -5px;
-
     width: 0%;
     height: 2px;
-
     background-color: rgb(255, 84, 152);
-
     transition: 0.5s;
 }
 
-
-
-.nav_item a:hover::after{
+.nav_item a:hover::after {
     width: 100%;
 }
 
-
-
-.logo{
+.logo {
     width: 100px;
 }
-
-
-
-.menu-toggle{
-    display: none;
-
-    font-size: 32px;
-    cursor: pointer;
-
-    color: #d98aa1;
-
-    z-index: 1000;
-}
-
-
-
 
 /* =====================================
    MENU MOBILE
 ===================================== */
-#navbar{
-    justify-content: center;
-}
 
-.mobile-btn{
+.mobile-btn {
+    display: none;
     position: absolute;
     left: 25px;
-}
-
-
-.mobile-btn{
-    display: none;
-
-    font-size: 45px;
+    font-size: 40px;
     color: #d98aa1;
-
     cursor: pointer;
+    z-index: 1000;
 }
 
-.mobile-menu{
+.mobile-menu {
     position: absolute;
-
     top: 70px;
     left: 0;
-
     width: 100%;
-
     background: white;
-
     display: flex;
     flex-direction: column;
-
     max-height: 0;
     overflow: hidden;
-
-    transition: .4s ease;
-
-    box-shadow: 0 10px 20px rgba(0,0,0,.08);
+    transition: 0.4s ease;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
 }
 
-.mobile-menu a{
+.mobile-menu a {
     padding: 18px;
-
     text-align: center;
-
     text-decoration: none;
-
     color: #d98aa1;
-
     font-family: "Lobster Two", sans-serif;
-
     border-bottom: 1px solid #f3f3f3;
 }
 
-.mobile-menu.active{
+.mobile-menu.active {
     max-height: 400px;
 }
 
-
-
 /* RESPONSIVO */
 
-@media (max-width:1024px){
-
-    .nav-list{
+@media (max-width: 1024px) {
+    .nav-list {
         display: none;
     }
 
-    #navbar{
+    #navbar {
         height: 90px;
         justify-content: center;
-        position: relative;
+        padding: 15px;
     }
 
-    .mobile-btn{
+    .mobile-btn {
         display: block;
-        margin-left: 250px;
-        width: 150px;
     }
 
-
-    .mobile-logo{
+    .mobile-logo {
         display: block;
-        margin-left: 90px;
-
-        width: 120px;
+        width: 110px;
         height: auto;
     }
 
-    #navbar{
-        justify-content: center;
-
-        padding: 15px;
+    .mobile-menu {
+        top: 90px;
     }
 }
 
-@media (max-width:768px){
-    .nav-list{
-        display: none;
-    }
-
-    #navbar{
-        justify-content: center;
-        position: relative;
+@media (max-width: 768px) {
+    #navbar {
         height: 70px;
+        padding: 15px;
     }
 
-    .mobile-btn{
-    display: none;
-
-    font-size: 35px;
-    color: #d98aa1;
-
-    cursor: pointer;
-}
-
-
-    .mobile-logo{
+    .mobile-btn {
         display: block;
-        margin-left: 85px;
+        font-size: 35px;
+    }
 
-        width: 50px;
+    .mobile-logo {
+        display: block;
+        width: 85px;
         height: auto;
     }
 
-    #navbar{
-        justify-content: center;
-
-        padding: 15px;
+    .mobile-menu {
+        top: 70px;
     }
 }
 
-@media (max-width:480px){
-    .nav-list{
-        display: none;
-    }
-
-    #navbar{
-        justify-content: center;
-        position: relative;
-    }
-
-    .mobile-btn{
+@media (max-width: 480px) {
+    .mobile-btn {
         display: block;
-        margin-left: 100px;
+        font-size: 32px;
+        left: 20px;
     }
 
-
-    .mobile-logo{
-        display: block;
-        margin-left: 85px;
-
-        width: 90px;
-        height: auto;
-    }
-
-    #navbar{
-        justify-content: center;
-
-        padding: 15px;
+    .mobile-logo {
+        width: 80px;
     }
 }

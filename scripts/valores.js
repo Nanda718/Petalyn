@@ -1,5 +1,5 @@
-if (document.querySelector(".valuesSwiper")) {
-    const valuesSwiper = new Swiper(".valuesSwiper", {
+if (typeof Swiper !== "undefined" && document.querySelector(".valuesSwiper")) {
+    new Swiper(".valuesSwiper", {
         effect: "cards",
         grabCursor: true,
         loop: true,

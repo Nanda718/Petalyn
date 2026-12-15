@@ -43,7 +43,8 @@
 
 }
 
-.gallery-section h1{
+.gallery-section h1,
+.gallery-section h2{
     color: rgb(217, 88, 152);
     padding: 20px;
     text-align: center;
@@ -98,7 +99,8 @@
         padding:90px 0;
     }
 
-    .gallery-section h1{
+    .gallery-section h1,
+    .gallery-section h2{
         font-size:75px;
     }
 
@@ -125,7 +127,8 @@
         padding:70px 0;
     }
 
-    .gallery-section h1{
+    .gallery-section h1,
+    .gallery-section h2{
 
         font-size:58px;
         line-height:1;
@@ -175,7 +178,8 @@
 
     }
 
-    .gallery-section h1{
+    .gallery-section h1,
+    .gallery-section h2{
 
         font-size:46px;
 

@@ -239,11 +239,6 @@ background: repeating-linear-gradient(
     scale(1);
 }
 
-.swiper-slide-active .petal,
-.swiper-slide-active .folha{
-    opacity: .9;
-}
-
 .swiper-slide-active .flower-card{
     opacity: 1;
 
@@ -345,7 +340,7 @@ background: repeating-linear-gradient(
 
 @media (max-width: 768px){
 
-    #slider-section{
+    #slider-section-home{
         padding: 60px 20px;
         min-height: auto;
     }
@@ -411,11 +406,6 @@ background: repeating-linear-gradient(
 
     .swiper-button-next{
         right: 10px !important;
-    }
-
-    .petal,
-    .folha{
-        display: none;
     }
 }
 

@@ -7,7 +7,7 @@
     justify-content: center;
     align-items: center;
     border-radius: 20px;
-    margin: 15px auto; 
+    margin: 15px auto;
     box-shadow: 0 2px 15px rgba(110, 107, 107, 0.5);
     padding: 20px;
     box-sizing: border-box;
@@ -34,7 +34,7 @@
 }
 
 .card-information h2{
-    font-size: 1.1rem; 
+    font-size: 1.1rem;
     font-family: 'Poppins', sans-serif;
     font-weight: 300;
     color: #787373;
@@ -44,7 +44,6 @@
 .card-information span{
     font-size: 1.2rem;
     font-family: 'Poppins', sans-serif;
-
 }
 
 .card-information button{
@@ -70,331 +69,90 @@
     cursor: pointer;
 }
 
-
-.populares-prev,
-.populares-next{
-    border-radius: 50%;
-    transform: scale(.7);
-    transition: .3s ease;
-    width: 40px;
-    height: 40px;
-}
-
-.populares-prev::after,
-.populares-next::after{
-    font-size: 30px !important;
-    font-weight: bold;
-    color: #f05d96;
-}
-
-.populares-prev:hover,
-.populares-next:hover{
-    transform: scale(.8);
-}
-
 /*----------------------
-    POPULARES
+    SWIPERS DO CATÁLOGO
 ----------------------*/
 
-.catalogoSwiperPopulares{
-    width: 100%;
-    padding: 20px 60px 60px;
-    box-sizing: border-box;
-}
-
-.catalogoSwiperPopulares .swiper-wrapper{
-    align-items: stretch;
-}
-
-.catalogoSwiperPopulares .swiper-slide{
-    display: flex;
-    justify-content: center;
-    height: auto;
-}
-
-#cards-catalogo-populares{
-    min-height: 450px;
-    padding: 20px 0;
-}
-
-
-/*----------------------
-    ROMANTICOS
-----------------------*/
-
-.catalogoSwiperRomanticos{
-    width: 100%;
-    padding: 20px 60px 60px;
-    box-sizing: border-box;
-}
-
-.catalogoSwiperRomanticos .swiper-wrapper{
-    align-items: stretch;
-}
-
-.catalogoSwiperRomanticos .swiper-slide{
-    display: flex;
-    justify-content: center;
-    height: auto;
-}
-
-#cards-catalogo-romanticos{
-    min-height: 450px;
-    padding: 20px 0;
-}
-
-.romanticos-prev,
-.romanticos-next{
-    border-radius: 50%;
-    transform: scale(.7);
-    transition: .3s ease;
-    width: 40px;
-    height: 40px;
-}
-.romanticos-prev::after,
-.romanticos-next::after{
-    font-size: 30px !important;
-    font-weight: bold;
-    color: #f05d96;
-}
-
-.romanticos-prev:hover,
-.romanticos-next:hover{
-    transform: scale(.8);
-}
-
-/*--------------------------
-        PRESENTES
---------------------------*/
-
-.catalogoSwiperPresentes{
-    width: 100%;
-    padding: 20px 60px 60px;
-    box-sizing: border-box;
-}
-
-.catalogoSwiperPresentes .swiper-wrapper{
-    align-items: stretch;
-}
-
-.catalogoSwiperPresentes .swiper-slide{
-    display: flex;
-    justify-content: center;
-    height: auto;
-}
-
-#cards-catalogo-presentes{
-    min-height: 450px;
-    padding: 20px 0;
-}
-
-.presentes-prev,
-.presentes-next{
-    border-radius: 50%;
-    transform: scale(.7);
-    transition: .3s ease;
-    width: 40px;
-    height: 40px;
-}
-.presentes-prev::after,
-.presentes-next::after{
-    font-size: 30px !important;
-    font-weight: bold;
-    color: #f05d96;
-}
-
-.presentes-prev:hover,
-.presentes-next:hover{
-    transform: scale(.8);
-}
-
-
-/*-----------------------
-        ANIVERSARIOS
-------------------------*/
-
-.catalogoSwiperAniversarios{
-    width: 100%;
-    padding: 20px 60px 60px;
-    box-sizing: border-box;
-}
-
-.catalogoSwiperAniversarios .swiper-wrapper{
-    align-items: stretch;
-}
-
-.catalogoSwiperAniversarios .swiper-slide{
-    display: flex;
-    justify-content: center;
-    height: auto;
-}
-
-#cards-catalogo-aniversarios{
-    min-height: 450px;
-    padding: 20px 0;
-}
-
-.aniversarios-prev,
-.aniversarios-next{
-    border-radius: 50%;
-    transform: scale(.7);
-    transition: .3s ease;
-    width: 40px;
-    height: 40px;
-}
-.aniversarios-prev::after,
-.aniversarios-next::after{
-    font-size: 30px !important;
-    font-weight: bold;
-    color: #f05d96;
-}
-
-.aniversarios-prev:hover,
-.aniversarios-next:hover{
-    transform: scale(.8);
-}
-
-/*-------------------------
-        PREMIUM 
--------------------------*/
-
-.catalogoSwiperPremium{
-    width: 100%;
-    padding: 20px 60px 60px;
-    box-sizing: border-box;
-}
-
-.catalogoSwiperPremium .swiper-wrapper{
-    align-items: stretch;
-}
-
-.catalogoSwiperPremium .swiper-slide{
-    display: flex;
-    justify-content: center;
-    height: auto;
-}
-
-#cards-catalogo-premium{
-    min-height: 450px;
-    padding: 20px 0;
-}
-
-.premium-prev,
-.premium-next{
-    border-radius: 50%;
-    transform: scale(.7);
-    transition: .3s ease;
-    width: 40px;
-    height: 40px;
-}
-.premium-prev::after,
-.premium-next::after{
-    font-size: 30px !important;
-    font-weight: bold;
-    color: #f05d96;
-}
-
-.premium-prev:hover,
-.premium-next:hover{
-    transform: scale(.8);
-}
-
-
-
-/*-------------------------
-       ESPECIAIS
--------------------------*/
-
-.catalogoSwiperEspeciais{
-    width: 100%;
-    padding: 20px 60px 60px;
-    box-sizing: border-box;
-}
-
-.catalogoSwiperEspeciais .swiper-wrapper{
-    align-items: stretch;
-}
-
-.catalogoSwiperEspeciais .swiper-slide{
-    display: flex;
-    justify-content: center;
-    height: auto;
-}
-
-#cards-catalogo-especiais{
-    min-height: 450px;
-    padding: 20px 0;
-}
-
-.especiais-prev,
-.especiais-next{
-    border-radius: 50%;
-    transform: scale(.7);
-    transition: .3s ease;
-    width: 40px;
-    height: 40px;
-}
-.especiais-prev::after,
-.especiais-next::after{
-    font-size: 30px !important;
-    font-weight: bold;
-    color: #f05d96;
-}
-
-.especiais-prev:hover,
-.especiais-next:hover{
-    transform: scale(.8);
-}
-
-
-
-
-/*-------------------------
-       SIMPLES
--------------------------*/
-
+.catalogoSwiperPopulares,
+.catalogoSwiperRomanticos,
+.catalogoSwiperPresentes,
+.catalogoSwiperAniversarios,
+.catalogoSwiperPremium,
+.catalogoSwiperEspeciais,
 .catalogoSwiperSimples{
     width: 100%;
     padding: 20px 60px 60px;
     box-sizing: border-box;
 }
 
+.catalogoSwiperPopulares .swiper-wrapper,
+.catalogoSwiperRomanticos .swiper-wrapper,
+.catalogoSwiperPresentes .swiper-wrapper,
+.catalogoSwiperAniversarios .swiper-wrapper,
+.catalogoSwiperPremium .swiper-wrapper,
+.catalogoSwiperEspeciais .swiper-wrapper,
 .catalogoSwiperSimples .swiper-wrapper{
     align-items: stretch;
 }
 
+.catalogoSwiperPopulares .swiper-slide,
+.catalogoSwiperRomanticos .swiper-slide,
+.catalogoSwiperPresentes .swiper-slide,
+.catalogoSwiperAniversarios .swiper-slide,
+.catalogoSwiperPremium .swiper-slide,
+.catalogoSwiperEspeciais .swiper-slide,
 .catalogoSwiperSimples .swiper-slide{
     display: flex;
     justify-content: center;
     height: auto;
 }
 
+#cards-catalogo-populares,
+#cards-catalogo-romanticos,
+#cards-catalogo-presentes,
+#cards-catalogo-aniversarios,
+#cards-catalogo-premium,
+#cards-catalogo-especiais,
 #cards-catalogo-simples{
     min-height: 450px;
     padding: 20px 0;
 }
 
-.simples-prev,
-.simples-next{
+.populares-prev, .populares-next,
+.romanticos-prev, .romanticos-next,
+.presentes-prev, .presentes-next,
+.aniversarios-prev, .aniversarios-next,
+.premium-prev, .premium-next,
+.especiais-prev, .especiais-next,
+.simples-prev, .simples-next{
     border-radius: 50%;
     transform: scale(.7);
     transition: .3s ease;
     width: 40px;
     height: 40px;
 }
-.simples-prev::after,
-.simples-next::after{
+
+.populares-prev::after, .populares-next::after,
+.romanticos-prev::after, .romanticos-next::after,
+.presentes-prev::after, .presentes-next::after,
+.aniversarios-prev::after, .aniversarios-next::after,
+.premium-prev::after, .premium-next::after,
+.especiais-prev::after, .especiais-next::after,
+.simples-prev::after, .simples-next::after{
     font-size: 30px !important;
     font-weight: bold;
     color: #f05d96;
 }
 
-.simples-prev:hover,
-.simples-next:hover{
+.populares-prev:hover, .populares-next:hover,
+.romanticos-prev:hover, .romanticos-next:hover,
+.presentes-prev:hover, .presentes-next:hover,
+.aniversarios-prev:hover, .aniversarios-next:hover,
+.premium-prev:hover, .premium-next:hover,
+.especiais-prev:hover, .especiais-next:hover,
+.simples-prev:hover, .simples-next:hover{
     transform: scale(.8);
 }
-
-
 
 /*-------------------------------
         RESPONSIVIDADE
@@ -418,9 +176,14 @@
         font-size: 1.1rem;
     }
 
-    .catalogoSwiperPopulares, .catalogoSwiperRomanticos, 
-    .catalogoSwiperPresentes, .catalogoSwiperAniversarios, .catalogoSwiperPremium {
-        padding: 20px 30px 40px; /* Reduz espaçamento do Swiper nas laterais */
+    .catalogoSwiperPopulares,
+    .catalogoSwiperRomanticos,
+    .catalogoSwiperPresentes,
+    .catalogoSwiperAniversarios,
+    .catalogoSwiperPremium,
+    .catalogoSwiperEspeciais,
+    .catalogoSwiperSimples{
+        padding: 20px 30px 40px;
     }
 }
 
@@ -446,12 +209,19 @@
     .romanticos-prev, .romanticos-next,
     .presentes-prev, .presentes-next,
     .aniversarios-prev, .aniversarios-next,
-    .premium-prev, .premium-next {
-        display: none; 
+    .premium-prev, .premium-next,
+    .especiais-prev, .especiais-next,
+    .simples-prev, .simples-next{
+        display: none;
     }
 
-    .catalogoSwiperPopulares, .catalogoSwiperRomanticos, 
-    .catalogoSwiperPresentes, .catalogoSwiperAniversarios, .catalogoSwiperPremium {
+    .catalogoSwiperPopulares,
+    .catalogoSwiperRomanticos,
+    .catalogoSwiperPresentes,
+    .catalogoSwiperAniversarios,
+    .catalogoSwiperPremium,
+    .catalogoSwiperEspeciais,
+    .catalogoSwiperSimples{
         padding: 20px 10px 40px;
     }
 }

@@ -256,64 +256,53 @@
    FOOTER RESPONSIVO
 ======================================== */
 
-@media screen and (max-width: 458px){
-.footer-content{
-        flex-direction: column;
-        align-items: center;
-        text-align: left;
-        gap: 40px;
-        padding: 40px 25px;
-    }
-
-    .footer-brand{
-    display: flex;
-    flex-direction: column;
-    justify-content: left;
-    align-items: center;
-}
-
-    .footer-column{
-        margin-top: 0;
-        align-items: left;
-        gap: 12px;
-    }
-
-    .footer-column h3{
-        margin-bottom: 5px;
-    }
-
-}
-
-
 @media screen and (max-width: 768px){
 
-    .footer-content{
-        border-top-left-radius: 40px;
-        flex-direction: column;
-        align-items: center;
-        text-align: left;
-        gap: 40px;
+    .footer{
         padding: 40px 25px;
     }
 
-    .footer-brand{
-    display: flex;
-    flex-direction: column;
-    justify-content: left;
-    align-items: center;
-}
+    .footer-container{
+        flex-direction: column;
+        align-items: flex-start;
+        text-align: left;
+        gap: 40px;
+    }
+
+    .footer-left{
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .footer-right{
+        gap: 35px;
+    }
 
     .footer-column{
         margin-top: 0;
-        align-items: left;
+        align-items: flex-start;
         gap: 12px;
     }
 
     .footer-column h3{
         margin-bottom: 5px;
     }
+}
 
+@media screen and (max-width: 480px){
 
+    .footer-section{
+        padding: 50px 5%;
+    }
 
+    .footer{
+        padding: 32px 20px;
+    }
+
+    .footer-left h2{
+        font-size: 24px;
+    }
 }
 

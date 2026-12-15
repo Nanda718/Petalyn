@@ -1,6 +1,7 @@
 /*HERO*/
 
 #hero-catalogo{
+    position: relative;
     min-height: 80vh;
     display: flex;
     align-items: center;
@@ -19,6 +20,7 @@
     z-index: 2;
 }
 
+.catalogo-texts h1,
 .catalogo-texts h2{
     font-family: 'Tangerine', cursive;
     font-size: 130px;
@@ -39,6 +41,7 @@
     display: inline-flex;
     justify-content: center;
     align-items: center;
+    text-decoration: none;
     width: 180px;
     height: 55px;
     border: none;
@@ -132,13 +135,17 @@
     margin-top: 100px;
     display: flex;
     flex-direction: row;
-    justify-content: space-between;
+    justify-content: center;
+    flex-wrap: wrap;
     gap: 100px;
     font-family: 'Poppins';
-    
 }
 
-.categorias-catalogo button{
+.categorias-catalogo .categoria-btn{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
     border-radius: 10px;
     border-style: none;
     height: 60px;
@@ -148,14 +155,14 @@
     font-family: 'Poppins';
     font-weight: 200;
     box-shadow: 0 2px 15px rgba(110, 107, 107, 0.5);
-  
+    transition: transform 0.3s ease, background-color 0.3s ease;
 }
 
-.categorias-catalogo button:hover{
+.categorias-catalogo .categoria-btn:hover,
+.categorias-catalogo .categoria-btn.active{
     transform: scale(1.08);
-    transition: 0.5s;
     cursor: pointer;
-  
+    background-color: #fff0f5;
 }
 
 .categoria-item span{
@@ -178,10 +185,17 @@
     color: #94898d;
 }
 
-.categorias-catalogo{
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
+.catalogo-title h2{
+    font-size: inherit;
+    font-family: inherit;
+    color: inherit;
+}
+
+.catalogo-vazio{
+    font-family: 'Poppins', sans-serif;
+    color: #94898d;
+    padding: 20px 80px;
+    font-size: 1rem;
 }
 
 .categoria-item{
@@ -243,6 +257,7 @@
 
 }
 
+    .catalogo-texts h1,
     .catalogo-texts h2{
         font-size:100px;
         margin-bottom:20px;
@@ -291,7 +306,7 @@
         font-size: 50px;
     }
 
-    .categorias-catalogo button{
+    .categorias-catalogo .categoria-btn{
         width: 100px;
         height: 100px;
     }
@@ -333,6 +348,7 @@
 
 }
 
+    .catalogo-texts h1,
     .catalogo-texts h2{
         font-size:60px;
         margin-bottom:20px;
@@ -381,7 +397,7 @@
         font-size: 30px;
     }
 
-    .categorias-catalogo button{
+    .categorias-catalogo .categoria-btn{
         width: 50px;
         height: 50px;
     }

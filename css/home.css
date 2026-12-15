@@ -1,11 +1,4 @@
 
-#slider-section-home{
-    position: relative;
-    overflow: hidden;
-    background: #f7d0df;
-    padding: 120px 0;
-} 
-
 .wave-top{
     position: absolute;
     top: 0;
@@ -22,16 +15,6 @@
     width: 100%;
     height: 120px;
     display: block;
-}
-
-*{
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html{
-    scroll-behavior: smooth;
 }
 
 
@@ -124,8 +107,7 @@ html{
     position: relative;
     z-index: 2;
     filter: drop-shadow(0 20px 30px rgba(0,0,0,0.5));
-    transform: translateY(-20px);
-     animation: float 4s ease-in-out infinite;
+    animation: float 4s ease-in-out infinite;
 }
 
 
@@ -135,15 +117,6 @@ html{
 ======================================== */
 
 
-
-.occasion-container{
-    position: relative;
-    z-index: 2;
-}
-
-.next-section{
-    background: #fdebf2;
-}
 
 #occasions{
     position: relative;
@@ -195,7 +168,7 @@ html{
 
 .occasion-card:hover{
     transform: translateY(-12px) scale(1.03);
-    box-shadow: 0 25px 50px rgba(0, 0, 0, 8);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.55);
 }
 
 .occasion-card img{
@@ -212,6 +185,12 @@ html{
 }
 
 .occasion-btn{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    cursor: pointer;
+
     width: 350px;
     height: 70px;
 
@@ -223,6 +202,7 @@ html{
 
     font-family: 'Lobster Two';
     font-size: 30px;
+    transition: transform .5s ease, box-shadow .5s ease, background-color .3s ease;
 }
 
 .occasion-btn:hover{
@@ -346,55 +326,5 @@ html{
         width: 300px;
         height: 300px;
     }
-
-
-    
-
-
-.cta-content{
-
-    text-align: center;
-}
-
-.cta-content h2{
-
-    font-size: 58px;
-
-    color: #5f4b52;
-
-    line-height: 1.2;
-
-    margin-bottom: 25px;
-}
-
-.cta-content p{
-
-    font-size: 18px;
-
-    color: #1e1e1e;
-
-    line-height: 1.8;
-
-}
-
-.cta-button{
-
-    display: inline-block;
-
-    padding: 18px 40px;
-
-    border-radius: 40px;
-
-    text-decoration: none;
-
-    background: #d98aa1;
-
-    color: white;
-
-    font-weight: 600;
-
-    transition: .3s ease;
-}
-
 }
 

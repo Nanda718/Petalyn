@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Petalyn — Painel Administrativo</title>
+  <link rel="stylesheet" href="css/admin.css" />
+  <link rel="shortcut icon" href="img/images.ico" type="image/x-icon">
+</head>
+<body class="admin-body">
+  <header class="admin-header">
+    <div class="admin-container admin-header__inner">
+      <div class="admin-brand">
+        <img src="img/logo.png" alt="Petalyn" class="admin-brand__logo" />
+        <div>
+          <span class="admin-brand__tag">Painel Admin</span>
+          <h1 class="admin-brand__title">Petalyn</h1>
+        </div>
+      </div>
+
+      <nav class="admin-nav" aria-label="Navegação do painel">
+        <a href="index.html" class="admin-btn admin-btn--ghost">Início</a>
+        <a href="catalogo.html" class="admin-btn admin-btn--ghost">Ver Catálogo</a>
+        <button type="button" id="btnAtualizarTudo" class="admin-btn admin-btn--secondary">
+          Sincronizar API
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="admin-main admin-container">
+    <div id="feedbackBanner" class="admin-alert is-hidden" role="status" aria-live="polite"></div>
+
+    <section class="admin-stats" aria-label="Resumo do catálogo">
+      <article class="admin-stat-card">
+        <span class="admin-stat-card__label">Categorias ativas</span>
+        <strong id="totalCategorias" class="admin-stat-card__value">0</strong>
+      </article>
+      <article class="admin-stat-card">
+        <span class="admin-stat-card__label">Produtos cadastrados</span>
+        <strong id="totalProdutos" class="admin-stat-card__value">0</strong>
+      </article>
+      <article class="admin-stat-card">
+        <span class="admin-stat-card__label">API Backend</span>
+        <strong class="admin-stat-card__value admin-stat-card__value--sm">localhost:8080</strong>
+      </article>
+    </section>
+
+    <div class="admin-grid">
+      <!-- Cadastro de Produto -->
+      <section class="admin-card">
+        <div class="admin-card__header">
+          <h2>Novo Produto</h2>
+          <p>Use caminhos relativos com barra normal, ex.: <code>img/produtos-img/buque.jpg</code></p>
+        </div>
+
+        <form id="formProduto" class="admin-form">
+          <div class="admin-form__row">
+            <div class="admin-field">
+              <label for="produtoSlug">Slug (único)</label>
+              <input id="produtoSlug" name="slug" type="text" placeholder="buque-rosas-encanto" required />
+            </div>
+            <div class="admin-field">
+              <label for="produtoCategoria">Categoria</label>
+              <select id="produtoCategoria" name="categoriaCodigo" required>
+                <option value="">Carregando categorias...</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="admin-field">
+            <label for="produtoNome">Nome do produto</label>
+            <input id="produtoNome" name="nome" type="text" placeholder="Buquê Rosas Encanto" required />
+          </div>
+
+          <div class="admin-field">
+            <label for="produtoDescricao">Descrição</label>
+            <textarea id="produtoDescricao" name="descricao" rows="2" placeholder="Descrição curta do arranjo ou buquê." required></textarea>
+          </div>
+
+          <div class="admin-form__row admin-form__row--three">
+            <div class="admin-field">
+              <label for="produtoTipoFlor">Tipo da flor</label>
+              <input id="produtoTipoFlor" name="tipoFlor" type="text" placeholder="Rosas" />
+            </div>
+            <div class="admin-field">
+              <label for="produtoCor">Cor principal</label>
+              <input id="produtoCor" name="cor" type="text" placeholder="Vermelho" />
+            </div>
+            <div class="admin-field">
+              <label for="produtoOcasiao">Ocasião</label>
+              <input id="produtoOcasiao" name="ocasiao" type="text" placeholder="Romântico" />
+            </div>
+          </div>
+
+          <div class="admin-form__row admin-form__row--three">
+            <div class="admin-field">
+              <label for="produtoPreco">Preço (R$)</label>
+              <input id="produtoPreco" name="preco" type="number" step="0.01" min="0" placeholder="149.90" required />
+            </div>
+            <div class="admin-field">
+              <label for="produtoEstoque">Estoque</label>
+              <input id="produtoEstoque" name="estoqueDisponivel" type="number" min="0" value="10" required />
+            </div>
+            <div class="admin-field">
+              <label for="produtoOrdem">Ordem exibição</label>
+              <input id="produtoOrdem" name="ordemExibicao" type="number" min="1" value="1" />
+            </div>
+          </div>
+
+          <div class="admin-field">
+            <label for="produtoImagem">Caminho da imagem</label>
+            <input id="produtoImagem" name="urlImagem" type="text" value="img/produtos-img/" required />
+          </div>
+
+          <div class="admin-checks">
+            <label class="admin-check">
+              <input id="produtoDisponivel" name="disponivel" type="checkbox" checked />
+              <span>Disponível para venda</span>
+            </label>
+            <label class="admin-check">
+              <input id="produtoDestaque" name="emDestaque" type="checkbox" />
+              <span>Em destaque</span>
+            </label>
+          </div>
+
+          <button type="submit" class="admin-btn admin-btn--primary">Cadastrar Produto</button>
+        </form>
+      </section>
+
+      <!-- Cadastro Rápido de Categoria -->
+      <section class="admin-card">
+        <div class="admin-card__header">
+          <h2>Nova Categoria</h2>
+          <p>Código em maiúsculas (ex.: <code>ESPECIAIS</code>, <code>SIMPLES</code>)</p>
+        </div>
+
+        <form id="formCategoria" class="admin-form">
+          <div class="admin-field">
+            <label for="categoriaCodigo">Código</label>
+            <input id="categoriaCodigo" name="codigo" type="text" placeholder="CASAMENTOS" required />
+          </div>
+
+          <div class="admin-field">
+            <label for="categoriaNome">Nome exibido</label>
+            <input id="categoriaNome" name="nome" type="text" placeholder="Casamentos" required />
+          </div>
+
+          <div class="admin-field">
+            <label for="categoriaDescricao">Descrição</label>
+            <textarea id="categoriaDescricao" name="descricao" rows="2" placeholder="Arranjos e buquês especiais para a ocasião."></textarea>
+          </div>
+
+          <button type="submit" class="admin-btn admin-btn--secondary">Salvar Categoria</button>
+        </form>
+
+        <div class="admin-divider"></div>
+
+        <h3 class="admin-subtitle">Categorias cadastradas</h3>
+        <ul id="listaCategorias" class="admin-tag-list">
+          <li class="admin-muted">Carregando...</li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- Listagem de Produtos -->
+    <section class="admin-card admin-card--full">
+      <div class="admin-card__header admin-card__header--row">
+        <div>
+          <h2>Produtos no Catálogo</h2>
+          <p>Gerencie os itens retornados pela API em <code>/api/produtos</code></p>
+        </div>
+        <div class="admin-filter-group">
+          <label for="filtroCategoria" class="sr-only">Filtrar por categoria</label>
+          <select id="filtroCategoria">
+            <option value="">Todas as categorias</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Preview</th>
+              <th>Produto / Slug</th>
+              <th>Categoria</th>
+              <th>Preço</th>
+              <th>Estoque</th>
+              <th>Status</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="tabelaProdutosBody">
+            <tr>
+              <td colspan="7" class="admin-muted">Carregando produtos...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="scripts/admin.js"></script>
+</body>
+</html>

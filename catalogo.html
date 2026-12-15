@@ -1,20 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Petalyn - Catálogo</title>
 
-    <link rel="icon" type="image/png" href="img/flor-bg-4.png">
+    <link rel="shortcut icon" href="img/images.ico" type="image/x-icon">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
     <link rel="stylesheet" href="css/global.css">
     <link rel="stylesheet" href="css/header.css">
-    <link rel="stylesheet" href="css/home.css"> 
     <link rel="stylesheet" href="css/catalogo.css">
     <link rel="stylesheet" href="css/cards-catalogo.css">
-    <link rel="stylesheet" href="css/contato.css">
     <link rel="stylesheet" href="css/footer.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
 
@@ -32,7 +30,7 @@
         <i class="fa-solid fa-bars"></i>
     </div>
 
-    <img src="img/logo.png" class="mobile-logo">
+    <img src="img/logo.png" class="mobile-logo" alt="Logo Petalyn">
 
     <ul class="nav-list">
 
@@ -80,11 +78,11 @@
 
         <div class="catalogo-texts" data-aos="fade-right">
             
-            <h2>Delicado & Apaixonante</h2>
+            <h1>Delicado &amp; Apaixonante</h1>
             <p>Cada arranjo conta uma história, transmite um sentimento e torna qualquer ocasião ainda mais 
 especial. Explore nossa coleção de buquês cuidadosamente elaborados para celebrar o amor, a 
 amizade, a gratidão e todos os momentos que merecem ser lembrados com carinho.</p>
-           <a href="#catalogo"> <button class="btn-hero">Explorar</button> </a>
+           <a href="#catalogo" class="btn-hero">Explorar</a>
         </div>
 
         <div class="imagem">
@@ -97,57 +95,57 @@ amizade, a gratidão e todos os momentos que merecem ser lembrados com carinho.<
         <div class="categorias-catalogo">
 
             <div class="categoria-item">
-        <a href="#populares"> <button class="active"> 
+        <a href="#populares" class="categoria-btn active" aria-label="Populares">
             <i class="fa-solid fa-crown"></i>
-            </button> </a>
+        </a>
          <span>Populares</span>
          </div>
 
 
          <div class="categoria-item">
-        <a href="#especiais"> <button class="active"> 
+        <a href="#especiais" class="categoria-btn" aria-label="Especiais">
             <i class="fa-regular fa-star"></i>
-            </button> </a>
+        </a>
          <span>Especiais</span>
          </div>
 
 
          <div class="categoria-item">
-        <a href="#simples"> <button class="active"> 
+        <a href="#simples" class="categoria-btn" aria-label="Simples">
             <i class="fa-solid fa-feather-pointed"></i>
-            </button> </a>
+        </a>
          <span>Simples</span>
          </div>
             
              
      <div class="categoria-item">
-       <a href="#romanticos"> <button>
+       <a href="#romanticos" class="categoria-btn" aria-label="Românticos">
             <i class="fa-regular fa-heart"></i>
-            </button></a>
+       </a>
             <span>Românticos</span>
         </div>
        
             
         <div class="categoria-item">
-            <a href="#presentes"> <button>
+            <a href="#presentes" class="categoria-btn" aria-label="Presentes">
             <i class="fa-solid fa-gifts"></i> 
-           </button></a>
+           </a>
             <span>Presentes</span>
         </div>
        
         
         <div class="categoria-item">
-           <a href="#aniversarios"> <button>
+           <a href="#aniversarios" class="categoria-btn" aria-label="Aniversários">
             <i class="fa-solid fa-cake-candles"></i> 
-        </button></a>
+        </a>
         <span>Aniversários</span>
     </div>
        
         
         <div class="categoria-item">
-           <a href="#premium"> <button>
+           <a href="#premium" class="categoria-btn" aria-label="Premium">
             <i class="fa-regular fa-gem"></i> 
-            </button></a>
+            </a>
             <span>Premium</span>
         </div>
      </div>
@@ -157,7 +155,7 @@ amizade, a gratidão e todos os momentos que merecem ser lembrados com carinho.<
 <section id="populares">
 
     <div class="catalogo-title populares">
-        <h1>Populares</h1>
+        <h2>Populares</h2>
     </div>
 
   <div class="swiper catalogoSwiperPopulares">
@@ -173,7 +171,7 @@ amizade, a gratidão e todos os momentos que merecem ser lembrados com carinho.<
 <!--CATALOGO ESPECIAIS-->
 <section id="especiais">
 <div class="catalogo-title especiais">
-        <h1>Especiais</h1>
+        <h2>Especiais</h2>
     </div>
 
 <div class="swiper catalogoSwiperEspeciais">
@@ -190,10 +188,10 @@ amizade, a gratidão e todos os momentos que merecem ser lembrados com carinho.<
 <!--CATALOGO SIMPLES-->
 <section id="simples">
 <div class="catalogo-title simples">
-        <h1>Simples</h1>
+        <h2>Simples</h2>
     </div>
 
-<div class="swiper catalogoSwipersimples">
+<div class="swiper catalogoSwiperSimples">
     <div class="swiper-wrapper" id="cards-catalogo-simples">
 
     </div>
@@ -207,7 +205,7 @@ amizade, a gratidão e todos os momentos que merecem ser lembrados com carinho.<
 <section id="romanticos">
 
 <div class="catalogo-title romanticos">
-        <h1>Românticos</h1>
+        <h2>Românticos</h2>
     </div>
 
 <div class="swiper catalogoSwiperRomanticos">
@@ -222,7 +220,7 @@ amizade, a gratidão e todos os momentos que merecem ser lembrados com carinho.<
 <!--CATALOGO PRESENTES-->
 <section id="presentes">
 <div class="catalogo-title presentes">
-        <h1>Presentes</h1>
+        <h2>Presentes</h2>
     </div>
 
 <div class="swiper catalogoSwiperPresentes">
@@ -238,7 +236,7 @@ amizade, a gratidão e todos os momentos que merecem ser lembrados com carinho.<
 <section id="aniversarios">
 
 <div class="catalogo-title aniversarios">
-        <h1>Aniversários</h1>
+        <h2>Aniversários</h2>
     </div>
 
 <div class="swiper catalogoSwiperAniversarios">
@@ -252,8 +250,8 @@ amizade, a gratidão e todos os momentos que merecem ser lembrados com carinho.<
 
 <!--CATALOGO PREMIUM-->
 <section id="premium">
-<div class="catalogo-title populares">
-        <h1>Premium</h1>
+<div class="catalogo-title premium">
+        <h2>Premium</h2>
     </div>
 
 <div class="swiper catalogoSwiperPremium">
@@ -263,6 +261,7 @@ amizade, a gratidão e todos os momentos que merecem ser lembrados com carinho.<
     <div class="swiper-button-prev premium-prev"></div>
     <div class="swiper-button-next premium-next"></div>
 </div>
+</section>
 </section>
 
  
@@ -303,17 +302,17 @@ amizade, a gratidão e todos os momentos que merecem ser lembrados com carinho.<
 
                     <h3>Contato</h3>
 
-                    <a href="#">
+                    <a href="tel:+5571999999999">
                         <i class="fa-solid fa-phone"></i>
                         (71) 99999-9999
                     </a>
 
-                    <a href="#">
+                    <a href="mailto:contato@petalyn.com">
                         <i class="fa-solid fa-envelope"></i>
                         contato@petalyn.com
                     </a>
 
-                    <a href="#">
+                    <a href="contato.html#mapa">
                         <i class="fa-solid fa-location-dot"></i>
                         Salvador - BA
                     </a>
@@ -363,8 +362,6 @@ amizade, a gratidão e todos os momentos que merecem ser lembrados com carinho.<
     </footer>
 
 </section>
-</section>
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script src="scripts/scripts.js"></script>

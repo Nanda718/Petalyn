@@ -1,44 +1,51 @@
 #contato{
     background-color: #faf6f9;
     position: relative;
-    padding-bottom:70vh;
+    padding-bottom: 100px;
 }
 
 #hero-contato{
-   
-   position: relative;
+    position: relative;
     min-height: 75vh;
     background-size: cover;
     background-position: center;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    overflow:visible;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: visible;
     flex-direction: column;
 }
 
 .hero-bg{
-    position:absolute;
-    inset:0;
-    width:100%;
-    height:100%;
-    object-fit:cover;
-    opacity:.8;
-    z-index:-1;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: .8;
+    z-index: 0;
+}
+
+#hero-contato .overlay{
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.2);
+    z-index: 1;
 }
 
 .hero-text{
+    position: relative;
+    z-index: 2;
     width: 100%;
     height: 60vh;
     font-size: 50px;
     letter-spacing: 3px;
     text-align: center;
-    
 }
 
 .hero-text h1{
     font-family: 'Google Sans Flex';
-    color: #fffffffe;
+    color: #ffffff;
     font-size: 120px;
 }
 
@@ -52,19 +59,19 @@
 }
 
 .hero-wave{
-    position:absolute;
-    left:0;
-    bottom:-20px;
-    width:100%;
-    height:180px;
-    display:block;
-    z-index: 1;
+    position: absolute;
+    left: 0;
+    bottom: -20px;
+    width: 100%;
+    height: 180px;
+    display: block;
+    z-index: 2;
 }
 
 .hero-wave svg{
-    display:block;
-    width:100%;
-    height:100%;
+    display: block;
+    width: 100%;
+    height: 100%;
 }
 
 /*----------------------
@@ -72,17 +79,16 @@
  ---------------------*/
 
 .contact-card{
-    position: absolute;
+    position: relative;
     display: flex;
-    justify-self: center;
-    margin-top: -100px;
-    box-shadow:0 10px 30px rgba(16, 1, 1, 0.903);
+    margin: -100px auto 0;
+    width: min(1100px, 90%);
+    min-height: 520px;
+    box-shadow: 0 10px 30px rgba(16, 1, 1, 0.35);
     background-color: rgb(243, 211, 223);
-    height: 70vh;
     z-index: 5;
     border-radius: 30px;
 }
-
 
 .contact-info{
     padding: 40px;
@@ -93,17 +99,15 @@
     gap: 30px;
     border-top-left-radius: 30px;
     border-bottom-left-radius: 30px;
-    
-     background-color: #fff8fb;
-
+    background-color: #fff8fb;
     background-image:
         linear-gradient(#f7d9e5 1px, transparent 1px),
         linear-gradient(90deg, #f7d9e5 1px, transparent 1px);
-
     background-size: 40px 40px;
-
 }
-.contact-info h1{
+
+.contact-info h1,
+.contact-info h2{
     font-family: 'Lobster Two';
     font-size: 70px;
     color: rgb(224, 46, 138);
@@ -121,154 +125,107 @@
 .info-item{
     display: flex;
     flex-direction: row;
-    gap: 5px;
+    flex-wrap: wrap;
+    gap: 8px;
     align-items: center;
     font-family: 'Poppins';
     color: rgb(208, 6, 110);
     filter: drop-shadow(4px 4px 10px rgba(255, 255, 255, 0.142));
 }
 
-.info-item button{
+.info-item a{
+    color: inherit;
+    text-decoration: none;
+}
+
+.info-item a:hover{
+    text-decoration: underline;
+}
+
+.info-icon-link{
     width: 50px;
     height: 50px;
     border: none;
     border-radius: 50px;
     margin-right: 5px;
     background-color: rgb(255, 156, 185);
-    
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
 }
 
 .info-item i{
     color: rgb(255, 255, 255);
     font-size: 30px;
-   
 }
 
-
-
 #mapa{
-    width:100%;
-    height:100%;
-    overflow:hidden;
+    width: 50%;
+    overflow: hidden;
     padding: 40px;
-    
+    display: flex;
+    flex-direction: column;
 }
 
 #mapa iframe{
-    
-    width:100%;
-    height:80%;
+    width: 100%;
+    flex: 1;
+    min-height: 320px;
     border-radius: 30px;
     border: none;
-
 }
-
 
 /* ==========================================
                 TABLETS
 ========================================== */
 
 @media (max-width:1024px){
-
     #contato{
-        padding-bottom: 110vh;
+        padding-bottom: 80px;
     }
 
     #hero-contato{
-        min-height:60vh;
+        min-height: 60vh;
     }
 
     .hero-text{
-        height:auto;
-        padding:40px 20px;
+        height: auto;
+        padding: 40px 20px;
     }
 
     .hero-text h1{
-        font-size:80px;
+        font-size: 80px;
     }
 
     .hero-text p{
-        display:block;
-        font-size:18px;
-        color:#fff;
-        max-width:600px;
-        margin:20px auto 0;
+        display: block;
+        font-size: 18px;
+        color: #fff;
+        max-width: 600px;
+        margin: 20px auto 0;
     }
 
     .hero-wave{
-        height:140px;
+        height: 140px;
     }
 
     .contact-card{
-        width:90%;
-        height:600px;
-        margin-top:-80px;
+        width: 90%;
+        min-height: 500px;
+        margin-top: -80px;
     }
 
     .contact-info h1,
+    .contact-info h2,
     .mapa-title{
-        font-size:52px;
+        font-size: 52px;
     }
 
     .contact-info{
-        padding:30px;
-        gap:25px;
+        padding: 30px;
+        gap: 25px;
     }
-
-}
-
-
-/* ==========================================
-            CELULARES PEQUENOS
-========================================== */
-
-@media (max-width:480px){
-
-    #contato{
-        padding-bottom:110vh;
-    }
-
-    .hero-text h1{
-        font-size:42px;
-    }
-
-    .hero-text p{
-        font-size:14px;
-    }
-
-    .contact-info{
-        padding:22px;
-    }
-
-    .contact-info h1,
-    .mapa-title{
-        font-size:34px;
-    }
-
-    .info-item{
-        font-size:15px;
-    }
-
-    .info-item button{
-
-        width:42px;
-        height:42px;
-
-    }
-
-    .info-item i{
-
-        font-size:20px;
-
-    }
-
-    #mapa{
-
-        height:300px;
-        padding:18px;
-
-    }
-
 }
 
 /* ==========================================
@@ -276,95 +233,106 @@
 ========================================== */
 
 @media (max-width:768px){
-
     #contato{
-        padding-bottom:110vh;
-
+        padding-bottom: 60px;
     }
 
-
     .hero-text{
-        padding:20px;
+        padding: 20px;
     }
 
     .hero-text h1{
-        font-size:58px;
+        font-size: 58px;
     }
 
     .hero-text p{
-        display:block;
-        font-size:16px;
-        color:white;
-        margin-top:15px;
+        display: block;
+        font-size: 16px;
+        color: white;
+        margin-top: 15px;
     }
 
     .hero-wave{
-        height:100px;
+        height: 100px;
     }
 
     .contact-card{
-
-        position:absolute;
-
-        width:92%;
-        height:auto;
-
-        flex-direction:column;
-
-        margin-top:-50px;
-
+        width: 92%;
+        flex-direction: column;
+        margin-top: -50px;
     }
 
     .contact-info{
-
-        width:100%;
-
-        border-radius:30px 30px 0 0;
-
-        padding:30px;
-
+        width: 100%;
+        border-radius: 30px 30px 0 0;
+        padding: 30px;
     }
 
-    .contact-info h1{
-
-        font-size:42px;
-
-        text-align:center;
-
-    }
-
+    .contact-info h1,
+    .contact-info h2,
     .mapa-title{
-
-        font-size:42px;
-
-        text-align:center;
-
+        font-size: 42px;
+        text-align: center;
     }
 
     .info-item{
-
-        font-size:17px;
-
+        font-size: 17px;
     }
 
     #mapa{
-
-        width:100%;
-
-        padding:25px;
-
-        height:420px;
-
+        width: 100%;
+        padding: 25px;
+        height: 420px;
     }
 
     #mapa iframe{
-
-        height:80%;
-
-        border-radius:20px;
-
+        height: 100%;
+        border-radius: 20px;
     }
-    
+}
 
+/* ==========================================
+            CELULARES PEQUENOS
+========================================== */
 
+@media (max-width:480px){
+    #contato{
+        padding-bottom: 50px;
+    }
+
+    .hero-text h1{
+        font-size: 42px;
+    }
+
+    .hero-text p{
+        font-size: 14px;
+    }
+
+    .contact-info{
+        padding: 22px;
+    }
+
+    .contact-info h1,
+    .contact-info h2,
+    .mapa-title{
+        font-size: 34px;
+    }
+
+    .info-item{
+        font-size: 15px;
+    }
+
+    .info-icon-link{
+        width: 42px;
+        height: 42px;
+    }
+
+    .info-item i{
+        font-size: 20px;
+    }
+
+    #mapa{
+        height: 300px;
+        padding: 18px;
+    }
 }
