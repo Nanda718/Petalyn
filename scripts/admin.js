@@ -29,6 +29,19 @@ function mostrarAviso(mensagem, tipo = "ok") {
   els.banner.className = `admin-alert admin-alert--${tipo}`;
 }
 
+function limparAviso() {
+  els.banner.textContent = "";
+  els.banner.className = "admin-alert is-hidden";
+}
+
+function formatarErroRequisicao(err) {
+  const mensagem = String(err?.message || "");
+  if (err instanceof TypeError || /failed to fetch|networkerror|load failed/i.test(mensagem)) {
+    return `Não foi possível conectar à API (${API_BASE}). Verifique se o petalyn-backend está em execução na porta 8080.`;
+  }
+  return mensagem || "Erro inesperado ao comunicar com a API.";
+}
+
 function normalizarCaminhoImagem(caminho) {
   const valor = String(caminho || "").trim().replace(/\\/g, "/");
   if (/^(javascript|data|vbscript):/i.test(valor)) return "";
@@ -44,13 +57,20 @@ function formatarPreco(valor) {
 async function lerErroResposta(resp) {
   try {
     const data = await resp.json();
-    return data.message || data.error || `Erro HTTP ${resp.status}`;
+    const base = data.mensagem || data.message || data.erro || data.error || `Erro HTTP ${resp.status}`;
+    if (data.campos && typeof data.campos === "object") {
+      const detalhes = Object.entries(data.campos)
+        .map(([campo, msg]) => `${campo}: ${msg}`)
+        .join("; ");
+      if (detalhes) return `${base} (${detalhes})`;
+    }
+    return base;
   } catch {
     return `Erro HTTP ${resp.status}`;
   }
 }
 
-async function carregarCategorias() {
+async function carregarCategorias({ silencioso = false } = {}) {
   try {
     const resp = await fetch(`${API_BASE}/categorias`);
     if (!resp.ok) throw new Error(await lerErroResposta(resp));
@@ -62,7 +82,7 @@ async function carregarCategorias() {
     if (!categoriasCache.length) {
       els.selectCategoria.innerHTML = `<option value="">Nenhuma categoria encontrada</option>`;
       els.listaCategorias.innerHTML = `<li class="admin-muted">Nenhuma categoria cadastrada.</li>`;
-      return true;
+      return { ok: true };
     }
 
     const optionsHtml = categoriasCache
@@ -86,12 +106,16 @@ async function carregarCategorias() {
       )
       .join("");
 
-    return true;
+    return { ok: true };
   } catch (err) {
+    const detalhe = formatarErroRequisicao(err);
+    els.totalCategorias.textContent = "0";
     els.selectCategoria.innerHTML = `<option value="">Erro ao carregar categorias</option>`;
     els.listaCategorias.innerHTML = `<li class="admin-muted">Falha ao consultar /api/categorias.</li>`;
-    mostrarAviso(`Não foi possível carregar categorias: ${err.message}`, "err");
-    return false;
+    if (!silencioso) {
+      mostrarAviso(`Não foi possível carregar categorias: ${detalhe}`, "err");
+    }
+    return { ok: false, erro: detalhe };
   }
 }
 
@@ -103,11 +127,13 @@ function obterCodigoCategoria(produto) {
   return encontrada ? encontrada.codigo : "—";
 }
 
-async function carregarProdutos() {
+async function carregarProdutos({ silencioso = false } = {}) {
   const categoriaFiltro = els.filtroCategoria.value;
-  const url = categoriaFiltro
-    ? `${API_BASE}/produtos?categoria=${encodeURIComponent(categoriaFiltro)}`
-    : `${API_BASE}/produtos`;
+  const params = new URLSearchParams({ incluirIndisponiveis: "true" });
+  if (categoriaFiltro) {
+    params.set("categoria", categoriaFiltro);
+  }
+  const url = `${API_BASE}/produtos?${params.toString()}`;
 
   try {
     const resp = await fetch(url);
@@ -119,7 +145,7 @@ async function carregarProdutos() {
 
     if (!lista.length) {
       els.tabelaBody.innerHTML = `<tr><td colspan="7" class="admin-muted">Nenhum produto encontrado.</td></tr>`;
-      return true;
+      return { ok: true };
     }
 
     els.tabelaBody.innerHTML = lista
@@ -161,11 +187,15 @@ async function carregarProdutos() {
       })
       .join("");
 
-    return true;
+    return { ok: true };
   } catch (err) {
+    const detalhe = formatarErroRequisicao(err);
+    els.totalProdutos.textContent = "0";
     els.tabelaBody.innerHTML = `<tr><td colspan="7" class="admin-muted">Erro ao carregar produtos.</td></tr>`;
-    mostrarAviso(`Não foi possível carregar produtos: ${err.message}`, "err");
-    return false;
+    if (!silencioso) {
+      mostrarAviso(`Não foi possível carregar produtos: ${detalhe}`, "err");
+    }
+    return { ok: false, erro: detalhe };
   }
 }
 
@@ -206,7 +236,7 @@ els.formProduto.addEventListener("submit", async (event) => {
     els.formProduto.disponivel.checked = true;
     await carregarProdutos();
   } catch (err) {
-    mostrarAviso(`Erro ao cadastrar produto: ${err.message}`, "err");
+    mostrarAviso(`Erro ao cadastrar produto: ${formatarErroRequisicao(err)}`, "err");
   }
 });
 
@@ -233,7 +263,7 @@ els.formCategoria.addEventListener("submit", async (event) => {
     els.formCategoria.reset();
     await carregarCategorias();
   } catch (err) {
-    mostrarAviso(`Erro ao salvar categoria: ${err.message}`, "err");
+    mostrarAviso(`Erro ao salvar categoria: ${formatarErroRequisicao(err)}`, "err");
   }
 });
 
@@ -254,20 +284,31 @@ els.tabelaBody.addEventListener("click", async (event) => {
     mostrarAviso(`Produto #${id} removido.`);
     await carregarProdutos();
   } catch (err) {
-    mostrarAviso(`Não foi possível excluir o produto: ${err.message}`, "err");
+    mostrarAviso(`Não foi possível excluir o produto: ${formatarErroRequisicao(err)}`, "err");
   }
 });
 
-els.filtroCategoria.addEventListener("change", carregarProdutos);
-els.btnAtualizar.addEventListener("click", async () => {
-  const okCategorias = await carregarCategorias();
-  const okProdutos = await carregarProdutos();
-  if (okCategorias && okProdutos) {
-    mostrarAviso("Dados sincronizados com a API.");
-  }
-});
+async function sincronizarPainel({ mostrarSucesso = false } = {}) {
+  const [resCategorias, resProdutos] = await Promise.all([
+    carregarCategorias({ silencioso: true }),
+    carregarProdutos({ silencioso: true }),
+  ]);
 
-document.addEventListener("DOMContentLoaded", async () => {
-  await carregarCategorias();
-  await carregarProdutos();
+  if (resCategorias.ok && resProdutos.ok) {
+    if (mostrarSucesso) {
+      mostrarAviso("Dados sincronizados com a API.");
+    } else {
+      limparAviso();
+    }
+    return;
+  }
+
+  mostrarAviso(resProdutos.erro || resCategorias.erro || "Falha ao sincronizar com a API.", "err");
+}
+
+els.filtroCategoria.addEventListener("change", () => carregarProdutos());
+els.btnAtualizar.addEventListener("click", () => sincronizarPainel({ mostrarSucesso: true }));
+
+document.addEventListener("DOMContentLoaded", () => {
+  sincronizarPainel();
 });
